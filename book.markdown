@@ -3117,24 +3117,24 @@ s32 main() {                                   // Define the main program entry 
   T_FBT buzz = {};                             // Zero-initialize buzz first, then populate it via pointer.
   initT_FBTAlt(&buzz);                         // Initialize buzz using Pattern 2 (pass address &buzz).
 
-  T_FBT arr = {};                              // Declare a 4-element array of T_FBT and zero-initialize all slots.
-  arr = initT_FBT(-20, 60);                    // Assign index 0 by value using a compound literal return.
-  initT_FBTAlt(&arr);                          // Populate index 1 in place by passing its address (&arr).
-  arr = initT_FBT(-30, 80);                    // Assign index 2 by value using a compound literal return.
-  initT_FBTAlt(&arr);                          // Populate index 3 in place by passing its address (&arr).
+  T_FBT arr = {};                           // Declare a 4-element array of T_FBT and zero-initialize all slots.
+  arr = initT_FBT(-20, 60);                 // Assign index 0 by value using a compound literal return.
+  initT_FBTAlt(&arr);                       // Populate index 1 in place by passing its address (&arr).
+  arr = initT_FBT(-30, 80);                 // Assign index 2 by value using a compound literal return.
+  initT_FBTAlt(&arr);                       // Populate index 3 in place by passing its address (&arr).
 
   printf("bazz.foo   = %i\n", bazz.foo);       // Prints -26.
   printf("bazz.bar   = %u\n", bazz.bar);       // Prints 12 (use %u for unsigned u32).
   printf("buzz.foo   = %i\n", buzz.foo);       // Prints -26.
   printf("buzz.bar   = %u\n", buzz.bar);       // Prints 12.
-  printf("arr.foo = %i\n", arr.foo);           // Prints -20.
-  printf("arr.bar = %u\n", arr.bar);           // Prints 60.
-  printf("arr.foo = %i\n", arr.foo);           // Prints -26.
-  printf("arr.bar = %u\n", arr.bar);           // Prints 12.
-  printf("arr.foo = %i\n", arr.foo);           // Prints -30.
-  printf("arr.bar = %u\n", arr.bar);           // Prints 80.
-  printf("arr.foo = %i\n", arr.foo);           // Prints -26.
-  printf("arr.bar = %u\n", arr.bar);           // Prints 12.
+  printf("arr.foo = %i\n", arr.foo);     // Prints -20.
+  printf("arr.bar = %u\n", arr.bar);     // Prints 60.
+  printf("arr.foo = %i\n", arr.foo);     // Prints -26.
+  printf("arr.bar = %u\n", arr.bar);     // Prints 12.
+  printf("arr.foo = %i\n", arr.foo);     // Prints -30.
+  printf("arr.bar = %u\n", arr.bar);     // Prints 80.
+  printf("arr.foo = %i\n", arr.foo);     // Prints -26.
+  printf("arr.bar = %u\n", arr.bar);     // Prints 12.
 
   return 0;                                    // Return 0 to signal successful program termination.
 }
@@ -3161,6 +3161,7 @@ arr.bar = 12
 > **When to Return a Struct by Value vs. Passing an Output Pointer:**
 > * **Return by Value (`initT_FBT`):** Best for small structures (typically `16` bytes or smaller, like 2D/3D vectors or `T_FBT` at `8` bytes), because modern 64-bit compilers return small structs directly inside CPU registers with zero memory overhead.
 > * **Output Pointer (`initT_FBTAlt`):** Best for large structures or when initializing data inside an existing buffer or array without copying large blocks of memory across the stack.
+
 
 
 
